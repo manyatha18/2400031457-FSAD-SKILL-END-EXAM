@@ -11,11 +11,10 @@ public class App
     {
         SessionFactory sf = new Configuration().configure().buildSessionFactory();
 
-        // INSERT
         Session s = sf.openSession();
         Transaction t = s.beginTransaction();
 
-        vehicle l = new vehicle();
+        LibraryEntity l = new LibraryEntity();
         l.setName("vehicle");
         l.setDescription("fourwheeler");
         l.setDate(new Date());
@@ -25,22 +24,21 @@ public class App
         t.commit();
         s.close();
 
-        System.out.println("Inserted vehicle: " + l.getId());
+        System.out.println("Inserted book: " + l.getId());
 
-        // UPDATE
+      // DELETE
         Session s2 = sf.openSession();
         Transaction t2 = s2.beginTransaction();
 
-        vehicle obj = s2.get(vehicle.class, l.getId());
+        LibraryEntity obj = s2.get(LibraryEntity.class, l.getId());
         if(obj != null)
         {
-            obj.setStatus("sold");   // updating status
-            obj.setDescription("updated fourwheeler"); // updating description
-            s2.update(obj);
-            System.out.println("Updated vehicle: " + obj.getId());
+            s2.delete(obj);
+            System.out.println("Deleted");
         }
 
         t2.commit();
         s2.close();
     }
 }
+

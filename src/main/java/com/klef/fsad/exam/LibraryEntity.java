@@ -4,7 +4,7 @@ import javax.persistence.*;
 import java.util.Date;
 
 @Entity
-public class vehicle{
+public class LibraryEntity{
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private int id;
